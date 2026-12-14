@@ -1,0 +1,10 @@
+.env
+sources/*
+downloads/*
+!sources/.gitkeep
+!downloads/.gitkeep
+.stage-*
+.bak-*
+.unpack-*
+__pycache__/
+*.pyc

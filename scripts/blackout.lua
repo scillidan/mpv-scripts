@@ -1,0 +1,2 @@
+-- Local script: black out the window when idle.
+-- Kept in this repo, not fetched from upstream.

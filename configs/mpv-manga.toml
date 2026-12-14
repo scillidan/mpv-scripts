@@ -1,0 +1,48 @@
+# Group patch: manga. Merged on top of configs/mpv.toml.
+[config]
+description = "Manga"
+
+packages = [
+  "mpv-gallery-view",
+  "mpv-image-config",
+  "mpv-image-viewer",
+  "mpv-manga-reader",
+  "mpv-nextfile",
+]
+remove_packages = []
+
+[[conf]]
+order = 20
+file = "mpv.conf"
+op = "append"
+parts = ["repo:include/manga.conf"]
+
+[[conf]]
+order = 20
+file = "input.conf"
+op = "append"
+parts = ["repo:input/manga.conf"]
+
+# manga.conf ends in [silent]; image-config carries global options.
+[[conf]]
+order = 40
+file = "mpv.conf"
+op = "default"
+
+[[conf]]
+order = 50
+file = "mpv.conf"
+op = "append"
+parts = ["sources:mpv-image-config/mpv.conf"]
+
+[[conf]]
+order = 50
+file = "input.conf"
+op = "append"
+parts = ["sources:mpv-image-config/input.conf"]
+
+[[conf]]
+order = 90
+file = "mpv.conf"
+op = "append"
+parts = ["repo:include/manga-override.conf"]

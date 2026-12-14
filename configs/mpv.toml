@@ -1,0 +1,66 @@
+# Global layer. Applied before every configs/mpv-<group>.toml patch.
+# Only names manifests here; full definitions live in manifest.toml.
+# [[conf]] order is explicit: lower order wins, global ties come first.
+
+[config]
+description = "Global"
+
+packages = [
+  "uosc",
+  "thumbfast",
+  "hdr-toys",
+  "hdr-toys-release",
+  "mpv-retro-shaders",
+  "mpv@official",
+  "mpv-scripts@cogentredtester",
+  "mpv-config@Hill-98",
+  "mpv-scripts@sibwaf",
+  "blackout.lua",
+  "mpv-rename",
+  "mpv-user-input",
+  "auto-save-state.lua",
+  "memo",
+  "mpv-scripts@zc62",
+  "mpv-ontop-window",
+  "chapters_for_mpv",
+  "mpv-scripts@dyphire",
+  "autosubsync-mpv",
+  "mpv-scripts@pzim-devdata",
+  "mpv-dualsubtitles",
+  "mpv-subtitle-retimer",
+  "mpv-subtitle-lines",
+  "mpv-sidebarsubtitles",
+  "webtorrent-mpv-hook",
+  "mpv-scroll-list",
+  "mpv_segment_length",
+]
+
+[[conf]]
+order = 10
+file = "mpv.conf"
+op = "write"
+parts = ["repo:include/global.conf"]
+
+[[conf]]
+order = 10
+file = "input.conf"
+op = "write"
+parts = ["repo:input/global.conf"]
+
+[[conf]]
+order = 30
+file = "mpv.conf"
+op = "append"
+parts = ["downloads:hdr-toys/hdr-toys.conf"]
+
+[[conf]]
+order = 30
+file = "mpv.conf"
+op = "append"
+parts = ["repo:include/hdr-toys-override.conf"]
+
+[[conf]]
+order = 30
+file = "mpv.conf"
+op = "append"
+parts = ["sources:mpv-retro-shaders/all.conf"]

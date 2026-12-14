@@ -1,0 +1,409 @@
+# Full source definitions. Configs reference these by name only.
+# dest defaults: git -> sources/, release|file -> downloads/
+# files[].src is relative to <dest>/<dir>/; files[].groups narrows the group.
+# Part prefixes in configs: repo: sources: downloads: configs:
+
+[vars]
+# Defaults for ${...} expansion. Override in .env or the real environment.
+# USERHOME = "/home/you"
+# MPV_DATA_ROOT = "/home/you/Usr/Data"
+
+[[pkg]]
+name = "uosc"
+source = "release"
+dest = "downloads"
+dir = "uosc"
+url = "https://github.com/tomasklaen/uosc/releases/latest/download/uosc.zip"
+asset = "uosc.zip"
+strip = true
+notes = "Unpacked dir is downloads/uosc/. Install fonts/*.ttf by hand."
+files = [
+  { src = "scripts/uosc", dst = "scripts/uosc" },
+  { src = "script-opts/uosc.conf", dst = "script-opts/uosc.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "thumbfast"
+source = "git"
+dir = "thumbfast"
+url = "https://github.com/po5/thumbfast"
+files = [
+  { src = "thumbfast.lua", dst = "scripts/thumbfast.lua" },
+  { src = "thumbfast.conf", dst = "script-opts/thumbfast.conf" },
+]
+
+[[pkg]]
+name = "hdr-toys"
+source = "git"
+dir = "hdr-toys"
+url = "https://github.com/natural-harmonia-gropius/hdr-toys"
+notes = "Shaders from git. Conf and zip helper come from hdr-toys-release."
+files = [
+  { src = "shaders/hdr-toys", dst = "shaders/hdr-toys" },
+]
+
+[[pkg]]
+name = "hdr-toys-release"
+source = "release"
+dest = "downloads"
+dir = "hdr-toys"
+url = "https://github.com/natural-harmonia-gropius/hdr-toys/releases/latest/download/HDR-Toys.zip"
+asset = "HDR-Toys.zip"
+strip = true
+notes = "v2608: external scripts no longer needed; helper left disabled."
+files = [
+  { src = "scripts/hdr-toys-helper.lua", dst = "scripts/hdr-toys-helper.lua", enabled = false },
+]
+
+[[pkg]]
+name = "mpv-retro-shaders"
+source = "git"
+dir = "mpv-retro-shaders"
+url = "https://github.com/hhirtz/mpv-retro-shaders"
+notes = "all.conf is appended via [[conf]] in configs/mpv.toml."
+files = [
+  { src = ".", dst = "shaders/mpv-retro-shaders" },
+]
+
+[[pkg]]
+name = "mpv@official"
+source = "git"
+dir = "mpv"
+url = "https://github.com/mpv-player/mpv"
+notes = "Merged: the old script cloned this twice."
+files = [
+  { src = "TOOLS/lua/ontop-playback.lua", dst = "scripts/ontop-playback.lua" },
+  { src = "TOOLS/lua/autoload.lua", dst = "scripts/autoload.lua" },
+  { src = "script-opts/autoload.conf", dst = "script-opts/autoload.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-scripts@cogentredtester"
+source = "git"
+dir = "mpv-scripts@cogentredtester"
+url = "https://github.com/cogentredtester/mpv-scripts"
+files = [
+  { src = "editions-notification.lua", dst = "scripts/editions-notification.lua" },
+  { src = "show-errors.lua", dst = "scripts/show-errors.lua" },
+  { src = "save-playlist.lua", dst = "scripts/save-playlist.lua", groups = ["music"] },
+]
+
+[[pkg]]
+name = "mpv-config@Hill-98"
+source = "git"
+dir = "mpv-config@Hill-98"
+url = "https://github.com/Hill-98/mpv-config"
+files = [
+  { src = "scripts/format-filename.js", dst = "scripts/format-filename.js" },
+]
+
+[[pkg]]
+name = "mpv-scripts@sibwaf"
+source = "git"
+dir = "mpv-scripts@sibwaf"
+url = "https://github.com/sibwaf/mpv-scripts"
+files = [
+  { src = "fuzzydir.lua", dst = "scripts/fuzzydir.lua" },
+  { src = "reload.lua", dst = "scripts/reload.lua" },
+]
+
+[[pkg]]
+name = "blackout.lua"
+source = "local"
+dest = "repo"
+dir = ""
+notes = "From local scripts/, despite the old sibwaf comment."
+files = [
+  { src = "scripts/blackout.lua", dst = "scripts/blackout.lua" },
+]
+
+[[pkg]]
+name = "mpv-rename"
+source = "git"
+dir = "mpv-rename"
+url = "https://github.com/Kayizoku/mpv-rename"
+notes = "Needs mpv-user-input. README says rename.lua; check case on Linux."
+files = [
+  { src = "Rename.lua", dst = "scripts/Rename.lua" },
+]
+
+[[pkg]]
+name = "mpv-user-input"
+source = "git"
+dir = "mpv-user-input"
+url = "https://github.com/CogentRedTester/mpv-user-input"
+notes = "Two paths, both required. mpv <= 0.36: branch mpv-v0.36."
+files = [
+  { src = "user-input.lua", dst = "scripts/user-input.lua" },
+  { src = "user-input-module.lua", dst = "script-modules/user-input-module.lua" },
+]
+
+[[pkg]]
+name = "auto-save-state.lua"
+source = "file"
+dest = "downloads"
+dir = ""
+url = "https://raw.githubusercontent.com/AN3223/dotfiles/master/.config/mpv/scripts/auto-save-state.lua"
+asset = "auto-save-state.lua"
+notes = "Single file into downloads/. Periodically writes watch-later-config."
+files = [
+  { src = "auto-save-state.lua", dst = "scripts/auto-save-state.lua" },
+]
+
+[[pkg]]
+name = "memo"
+source = "git"
+dir = "memo"
+url = "https://github.com/po5/memo"
+files = [
+  { src = "memo.lua", dst = "scripts/memo.lua" },
+  { src = "script-opts/memo.conf", dst = "script-opts/memo.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-scripts@zc62"
+source = "git"
+dir = "mpv-scripts@zc62"
+url = "https://github.com/zc62/mpv-scripts"
+files = [
+  { src = "exit-fullscreen.lua", dst = "scripts/exit-fullscreen.lua" },
+]
+
+[[pkg]]
+name = "mpv-ontop-window"
+source = "git"
+dir = "mpv-ontop-window"
+url = "https://github.com/wishyu/mpv-ontop-window"
+files = [
+  { src = "ontop-window.lua", dst = "scripts/ontop-window.lua" },
+]
+
+[[pkg]]
+name = "chapters_for_mpv"
+source = "git"
+dir = "chapters_for_mpv"
+url = "https://github.com/mar04/chapters_for_mpv"
+notes = "Naming needs mpv >= 0.38, else mpv-user-input."
+files = [
+  { src = "chapters.lua", dst = "scripts/chapters.lua" },
+  { src = "script-opts/chapters.conf", dst = "script-opts/chapters.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-scripts@dyphire"
+source = "git"
+dir = "mpv-scripts@dyphire"
+url = "https://github.com/dyphire/mpv-scripts"
+files = [
+  { src = "chapter-make-read.lua", dst = "scripts/chapter-make-read.lua" },
+]
+
+[[pkg]]
+name = "autosubsync-mpv"
+source = "git"
+dir = "autosubsync-mpv"
+url = "https://github.com/joaquintorres/autosubsync-mpv"
+notes = "Needs ffsubsync + ffmpeg; mpv >= 0.33."
+files = [
+  { src = ".", dst = "scripts/autosubsync-mpv" },
+  { src = "script-opts/autosubsync.conf", dst = "script-opts/autosubsync.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-config@zenwarr"
+source = "git"
+dir = "mpv-config@zenwarr"
+url = "https://github.com/zenwarr/mpv-config"
+notes = "Unreferenced on purpose; just clean removes its clone."
+files = [
+  { src = "scripts/restore-subtitles.lua", dst = "scripts/restore-subtitles.lua" },
+]
+
+[[pkg]]
+name = "mpv-scripts@pzim-devdata"
+source = "git"
+dir = "mpv-scripts@pzim-devdata"
+url = "https://github.com/pzim-devdata/mpv-scripts"
+files = [
+  { src = "mpv-sub_not_forced_not_sdh.lua", dst = "scripts/mpv-sub_not_forced_not_sdh.lua" },
+]
+
+[[pkg]]
+name = "mpv-dualsubtitles"
+source = "git"
+dir = "mpv-dualsubtitles"
+url = "https://github.com/magnum357i/mpv-dualsubtitles"
+notes = "Needs ffmpeg."
+files = [
+  { src = "dualsubtitles.lua", dst = "scripts/dualsubtitles.lua" },
+  { src = "script-opts/dualsubtitles.conf", dst = "script-opts/dualsubtitles.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-subtitle-retimer"
+source = "git"
+dir = "mpv-subtitle-retimer"
+url = "https://github.com/genfu94/mpv-subtitle-retimer"
+notes = "Directory script (src/main.lua). Bind subretimer-apply in input.conf."
+files = [
+  { src = "src", dst = "scripts/mpv-subtitle-retimer" },
+]
+
+[[pkg]]
+name = "mpv-subtitle-lines"
+source = "git"
+dir = "mpv-subtitle-lines"
+url = "https://github.com/christoph-heinrich/mpv-subtitle-lines"
+files = [
+  { src = "subtitle-lines.lua", dst = "scripts/subtitle-lines.lua" },
+]
+
+[[pkg]]
+name = "mpv-sidebarsubtitles"
+source = "git"
+dir = "mpv-sidebarsubtitles"
+url = "https://github.com/magnum357i/mpv-sidebarsubtitles"
+notes = "Needs ffmpeg + a patch to uosc/main.lua."
+files = [
+  { src = "sidebarsubtitles", dst = "scripts/sidebarsubtitles" },
+]
+
+[[pkg]]
+name = "webtorrent-mpv-hook"
+source = "git"
+dir = "webtorrent-mpv-hook"
+url = "https://github.com/mrxdst/webtorrent-mpv-hook"
+notes = "Links build/webtorrent.js; may need an npm build first."
+files = [
+  { src = "build/webtorrent.js", dst = "scripts/webtorrent.js" },
+  { src = "script-opts/webtorrent.conf", dst = "script-opts/webtorrent.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-scroll-list"
+source = "git"
+dir = "mpv-scroll-list"
+url = "https://github.com/CogentRedTester/mpv-scroll-list"
+notes = "Lua module -> script-modules/, not scripts/."
+files = [
+  { src = "scroll-list.lua", dst = "script-modules/scroll-list.lua" },
+]
+
+[[pkg]]
+name = "mpv_segment_length"
+source = "git"
+dir = "mpv_segment_length"
+url = "https://github.com/shadax1/mpv_segment_length"
+files = [
+  { src = "mpv_segment_length.lua", dst = "scripts/mpv_segment_length.lua" },
+]
+
+
+# video
+
+[[pkg]]
+name = "celebi"
+source = "git"
+dir = "celebi"
+url = "https://github.com/po5/celebi"
+files = [
+  { src = "celebi.lua", dst = "scripts/celebi.lua" },
+  { src = "script-opts/celebi.conf", dst = "script-opts/celebi.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-open-imdb-page"
+source = "git"
+dir = "mpv-open-imdb-page"
+url = "https://github.com/ctlaltdefeat/mpv-open-imdb-page"
+notes = "Directory script. Needs Python3 + guessit + cinemagoer; mpv >= 0.33.1."
+files = [
+  { src = ".", dst = "scripts/mpv-open-imdb-page" },
+]
+
+
+# music
+
+[[pkg]]
+name = "mpv-loudnorm"
+source = "git"
+dir = "mpv-loudnorm"
+url = "https://github.com/thinkmcflythink/mpv-loudnorm"
+notes = "Link name differs from repo name."
+files = [
+  { src = ".", dst = "scripts/real_loudnorm" },
+]
+
+[[pkg]]
+name = "mpv-coverart"
+source = "git"
+dir = "mpv-coverart"
+url = "https://github.com/cogentredtester/mpv-coverart"
+files = [
+  { src = "coverart.lua", dst = "scripts/coverart.lua" },
+  { src = "script-opts/coverart.conf", dst = "script-opts/coverart.conf", from = "repo" },
+]
+
+
+# manga
+
+[[pkg]]
+name = "mpv-gallery-view"
+source = "git"
+dir = "mpv-gallery-view"
+url = "https://github.com/occivink/mpv-gallery-view"
+notes = "playlist-view only; contact-sheet conflicts. Thumbnails are not cleaned."
+files = [
+  { src = "script-modules/gallery.lua", dst = "script-modules/gallery.lua" },
+  { src = "scripts/gallery-thumbgen.lua", dst = "scripts/gallery-thumbgen.lua" },
+  { src = "scripts/playlist-view.lua", dst = "scripts/playlist-view.lua" },
+  { src = "script-opts/playlist_view.conf", dst = "script-opts/playlist_view.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-image-config"
+source = "git"
+dir = "mpv-image-config"
+url = "https://github.com/guidocella/mpv-image-config"
+notes = "mpv.conf/input.conf are appended via [[conf]] in mpv-manga.toml."
+files = [
+  { src = "scripts/image-bindings.lua", dst = "scripts/image-bindings.lua" },
+  { src = "script-opts/image_bindings.conf", dst = "script-opts/image_bindings.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-image-viewer"
+source = "git"
+dir = "mpv-image-viewer"
+url = "https://github.com/occivink/mpv-image-viewer"
+files = [
+  { src = "scripts/freeze-window.lua", dst = "scripts/freeze-window.lua" },
+  { src = "scripts/image-positioning.lua", dst = "scripts/image-positioning.lua" },
+  { src = "scripts/minimap.lua", dst = "scripts/minimap.lua" },
+  { src = "scripts/status-line.lua", dst = "scripts/status-line.lua" },
+  { src = "scripts/detect-image.lua", dst = "scripts/detect-image.lua" },
+  { src = "script-opts/image_positioning.conf", dst = "script-opts/image_positioning.conf", from = "repo" },
+  { src = "script-opts/minimap.conf", dst = "script-opts/minimap.conf", from = "repo" },
+  { src = "script-opts/status_line.conf", dst = "script-opts/status_line.conf", from = "repo" },
+  { src = "script-opts/detect_image.conf", dst = "script-opts/detect_image.conf", from = "repo" },
+]
+
+[[pkg]]
+name = "mpv-manga-reader"
+source = "git"
+dir = "mpv-manga-reader"
+url = "https://github.com/dudemanguy/mpv-manga-reader"
+notes = "mpv >= 0.34. manga-reader.conf is not linked; add a repo mapping if needed."
+files = [
+  { src = "manga-reader.lua", dst = "scripts/manga-reader.lua" },
+]
+
+[[pkg]]
+name = "mpv-nextfile"
+source = "git"
+dir = "mpv-nextfile"
+url = "https://github.com/jonniek/mpv-nextfile"
+notes = "Settings live in the .lua head; upgrades overwrite."
+files = [
+  { src = "nextfile.lua", dst = "scripts/nextfile.lua" },
+]

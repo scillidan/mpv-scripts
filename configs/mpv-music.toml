@@ -1,0 +1,12 @@
+# Group patch: music. Merged on top of configs/mpv.toml.
+[config]
+description = "Music"
+
+packages = ["mpv-loudnorm", "mpv-coverart"]
+remove_packages = []
+
+[[conf]]
+order = 20
+file = "mpv.conf"
+op = "append"
+parts = ["repo:include/music.conf"]

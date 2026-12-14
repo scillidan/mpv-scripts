@@ -1,0 +1,12 @@
+# Group patch: video. Merged on top of configs/mpv.toml.
+[config]
+description = "Video"
+
+packages = ["celebi", "mpv-open-imdb-page"]
+remove_packages = []
+
+[[conf]]
+order = 20
+file = "mpv.conf"
+op = "append"
+parts = ["repo:include/video.conf"]
